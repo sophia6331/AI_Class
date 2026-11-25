@@ -3658,6 +3658,248 @@
         }
       }
     </style>
+    <style>
+      /* Night archive redesign — visual layer only; course content is unchanged. */
+      :root {
+        --primary: #9de0cd;
+        --primary-strong: #72c9b3;
+        --navy: #eaf7f3;
+        --ink: #eaf7f3;
+        --body: #b8cdcd;
+        --sky: #071c25;
+        --light-blue: #0a3039;
+        --orange: #d8aa55;
+        --orange-deep: #a97932;
+        --white: #ffffff;
+        --warm: #0a252d;
+        --card-radius: 2px;
+        --shadow: 0 24px 65px rgba(0, 0, 0, 0.3);
+        --width: 1280px;
+        --section-space: 92px;
+        --archive-deep: #041017;
+        --archive-night: #071c25;
+        --archive-panel: #0a3843;
+        --archive-teal: #0e5960;
+        --archive-mint: #9de0cd;
+        --archive-line: rgba(139, 215, 194, 0.28);
+        --archive-gold: #d8aa55;
+        --archive-serif: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", serif;
+      }
+      html { background: var(--archive-deep); }
+      body { color: var(--ink); background: var(--archive-deep); font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+      body::before { content: ""; position: fixed; z-index: -5; inset: 0; background: linear-gradient(#031118e8, #031118f4), url("../遊戲範例-密室逃脫/遊戲/library-game_v8/assets/bg_room2.png") center/cover no-repeat; }
+      .container { width: min(var(--width), calc(100% - 9vw)); }
+      .site-header { height: 76px; color: #e8f5f1; background: rgba(3, 17, 24, 0.92); border-bottom: 1px solid var(--archive-line); backdrop-filter: blur(18px); }
+      .wordmark { color: var(--archive-mint); font-family: var(--archive-serif); letter-spacing: .06em; }
+      .wordmark span { color: #fff; }
+      .main-nav a { color: #c6d9d7; }
+      .main-nav a:hover { color: var(--archive-mint); }
+      .menu-toggle { color: var(--archive-mint); border-color: var(--archive-line); background: var(--archive-night); }
+      .button { border-radius: 999px; }
+      .button-primary { color: #05272a; background: var(--archive-mint); box-shadow: 0 10px 28px rgba(86, 188, 161, .28); }
+      .button-primary:hover { box-shadow: 0 12px 34px rgba(86, 188, 161, .38); }
+      .button-ghost { color: #d8f1e9; border-color: #75c9b5; background: rgba(8, 48, 56, .68); box-shadow: none; }
+      .button-ghost:hover { background: #0d4a52; }
+
+      /* Hero: selected book-page composition with game atmosphere. */
+      .hero { min-height: calc(100svh - 76px); color: white; background: linear-gradient(105deg, #031118e8 0%, #05242b9c 58%, #03111887 100%), url("../遊戲範例-密室逃脫/遊戲/library-game_v8/assets/bg_start.png") center/cover no-repeat; }
+      .hero-glow { display: none; }
+      .hero-grid { min-height: calc(100svh - 76px); display: block; padding: 58px 0 118px; }
+      .hero-copy { position: relative; z-index: 3; width: min(860px, 77%); padding: 62px 94px 68px; color: #fff; background: linear-gradient(125deg, #0e5960, #0a3843); border: 1px solid rgba(139, 215, 194, .48); box-shadow: 0 28px 90px rgba(0, 0, 0, .58); }
+      .hero-copy::before { content: ""; position: absolute; z-index: -2; inset: 7% -11% -8% 7%; background: #0a4f55; transform: rotate(-.8deg); box-shadow: 0 28px 70px rgba(0, 0, 0, .4); }
+      .hero-copy::after { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .07; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, #bdeadd 4px); mix-blend-mode: screen; }
+      .pill-badge { padding: 0; color: #bce8db; background: transparent; border: 0; border-radius: 0; font-size: 13px; letter-spacing: .15em; }
+      .hero h1 { margin: 15px 0 20px; color: #fff; font: 900 clamp(34px, 5vw, 66px)/1.12 var(--archive-serif); letter-spacing: .01em; }
+      .hero h1 span { display: block; }
+      .hero h1 span:last-child { white-space: nowrap; }
+      .hero .brand-blue { color: #c7efe3; }
+      .hero-sub { max-width: 720px; color: #d5e4e4; font-size: 17px; line-height: 1.9; }
+      .hero-actions { gap: 12px; margin-top: 27px; }
+      .hero-meta { color: #b3cecf; font-size: 14px; }
+      .hero-visual { position: absolute; z-index: 4; right: 0; bottom: 8px; width: 425px; height: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: end; }
+      .hero-image, .hero-orbit, .hero-spark { display: none; }
+      .hero .hero-visual .float-chip { position: relative !important; inset: auto !important; transform: none !important; width: 100% !important; max-width: none !important; min-height: 64px; display: flex; justify-content: flex-start; gap: 14px; padding: 12px 18px 12px 22px; color: #eef9f6; border: 0; border-radius: 0; background: #0c4e55; box-shadow: 0 12px 28px rgba(0, 0, 0, .28); will-change: translate; }
+      .hero .hero-visual .chip-one { background: #0c4e55; animation: archive-chip-float 3.4s ease-in-out infinite; }
+      .hero .hero-visual .chip-two { margin-left: 34px; background: #167172; animation: archive-chip-float 3.8s -1.2s ease-in-out infinite; }
+      .hero .hero-visual .chip-three { margin-left: 68px; color: #082528; background: #9bd2c1; animation: archive-chip-float 4.2s -2.3s ease-in-out infinite; }
+      .float-chip::after { content: "\2713"; display: grid; place-items: center; width: 29px; height: 29px; margin-left: auto; border: 1px solid currentColor; border-radius: 50%; font-weight: 900; }
+      .float-chip .roundicon { display: none; }
+      .button .i { display: none; }
+      .hero-actions .button { position: relative; overflow: hidden; isolation: isolate; animation: archive-cta-breathe 5.8s ease-in-out infinite; }
+      .hero-actions .button:nth-child(2) { animation-delay: -2.9s; }
+      .hero-actions .button::after { content: ""; position: absolute; z-index: 1; top: -45%; bottom: -45%; left: -42%; width: 38%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .86), transparent); box-shadow: 0 0 18px rgba(255, 255, 255, .32); mix-blend-mode: screen; transform: skewX(-20deg) translateX(-220%); animation: archive-cta-sweep 2.8s ease-in-out infinite; }
+      .hero-actions .button:nth-child(2)::after { animation-delay: -1.4s; }
+
+      @keyframes archive-chip-float {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -12px; }
+      }
+      @keyframes archive-cta-breathe {
+        0%, 100% { filter: brightness(.94); }
+        50% { filter: brightness(1.12); }
+      }
+      @keyframes archive-cta-sweep {
+        0%, 24% { transform: skewX(-20deg) translateX(-220%); opacity: 0; }
+        32% { opacity: .9; }
+        68% { transform: skewX(-20deg) translateX(560%); opacity: .7; }
+        76%, 100% { transform: skewX(-20deg) translateX(560%); opacity: 0; }
+      }
+
+      /* Shared editorial rhythm. */
+      .section { position: relative; padding: var(--section-space) 0; background: var(--archive-deep); }
+      main > .section:nth-of-type(even) { background: var(--archive-night); }
+      .blue-section, .demo-section, .why-section, .curriculum-section, .iteration-section, .classes-section, .work-section, .changes-section, .teacher-section, .faq-section { background: var(--archive-deep); }
+      .demo-section, .abilities-section, .classes-section, .compare-section, .faq-section { background: var(--archive-night); }
+      .section-heading { max-width: 910px; margin-bottom: 44px; }
+      .overline { color: var(--archive-mint); font-size: 13px; letter-spacing: .22em; }
+      .section-heading h2 { color: #f5fbf9; font: 900 clamp(31px, 3vw, 45px)/1.28 var(--archive-serif); }
+      .section-heading p { color: #adc5c5; font-size: 16px; }
+      .tile, .lesson-card, .version-card, .faq-entry, .mobile-compare-card { color: #eaf7f3; border: 1px solid var(--archive-line); border-radius: 2px; background: linear-gradient(145deg, rgba(14, 89, 96, .58), rgba(7, 28, 37, .92)); box-shadow: var(--shadow); }
+      .tile:hover { box-shadow: 0 28px 70px rgba(0, 0, 0, .38); }
+      .tile h3, .tile p, .lesson-card h3, .lesson-card p { color: inherit; }
+      .tile p, .lesson-card p { color: #b9cecd; }
+      .roundicon { color: #06292c !important; border-radius: 50%; background: var(--archive-mint) !important; }
+      .reason-tile:nth-child(2) { background: none !important; }
+
+      /* Before / after prompt. */
+      .demo-story { grid-template-columns: minmax(0, .85fr) 120px minmax(0, 1.4fr); }
+      .talk-label { color: var(--archive-mint); }
+      .talk-dot, .talk-final .talk-dot { background: var(--archive-gold); box-shadow: 0 0 0 5px rgba(216, 170, 85, .12); }
+      .speech-bubble { filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .3)); }
+      .speech-small { background: #d8c38e; border-color: #f0dda8; }
+      .speech-small::after { border-top-color: #d8c38e; }
+      .speech-small p { color: #2d2114; }
+      .speech-large { background: linear-gradient(135deg, #0e5960, #0a3843); border-color: var(--archive-line); }
+      .speech-large::after { border-top-color: #0b414a; }
+      .speech-large p, .speech-large li { color: #e0efec; }
+      .speech-large li::before { color: #05272a; background: var(--archive-mint); }
+      .talk-transition { filter: sepia(1) hue-rotate(105deg) saturate(.65) brightness(1.45); }
+
+      /* Ability tower becomes an archive index. */
+      .abilities-section { background: linear-gradient(180deg, #071c25, #041017); }
+      .ability-illustration::before { background: radial-gradient(ellipse, rgba(28, 113, 116, .2), transparent 70%); }
+      .lego-brick { height: 108px; filter: drop-shadow(0 14px 15px rgba(0, 0, 0, .28)); }
+      .lego-brick.brick-one, .lego-brick.brick-two, .lego-brick.brick-three, .lego-brick.brick-four, .lego-brick.brick-five { --front: #0e5960; --dark: #052d35; --bright: #1b7478; }
+      .lego-brick:nth-child(even) { --front: #0b4650; --bright: #17646b; }
+      .brick-face { height: 91px; color: #eef9f6; border-color: rgba(157, 224, 205, .35); background: linear-gradient(110deg, var(--front), var(--bright)); box-shadow: inset -12px -10px rgba(0,0,0,.08), 0 6px var(--dark); }
+      .brick-index { color: #a9dccc; border-color: rgba(157,224,205,.2); }
+      .brick-face h3 { color: #fff; }
+      .brick-face p { color: #c5dbd8; }
+      .brick-studs i { border-color: rgba(157,224,205,.35); background: linear-gradient(130deg, var(--bright), var(--front)); }
+
+      /* Curriculum and version journey. */
+      .lesson-grid { gap: 14px; }
+      .curriculum-section .lesson-card { padding-top: 46px; background: linear-gradient(180deg, #0b4650, #071c25); }
+      .lesson-number, .lesson-number.blue, .lesson-number.purple, .lesson-number.orange, .lesson-number.teal, .lesson-number.coral, .lesson-number.amber { color: #05272a; background: var(--archive-mint); box-shadow: 0 8px 18px rgba(0,0,0,.32); }
+      .lesson-card:not(:last-child)::after { color: var(--archive-mint); }
+      .iter-steps { color: #bdd2d0; }
+      .iter-step { color: #dceae8; border-color: var(--archive-line); border-radius: 2px; background: #0a3039; box-shadow: none; }
+      .iter-step.final { color: #2a1c0b; border-color: #e0c06f; background: #d8b660; }
+      .iter-step-arrow { color: #6ea99e; }
+      .version-card { background: #071c25; border-color: var(--archive-line); }
+      .version-card.is-active { box-shadow: 0 22px 54px rgba(0,0,0,.42); }
+      .version-image-wrap { background: #05141c; }
+      .version-kicker { color: var(--archive-mint); }
+      .version-card h3 { color: #f2f8f6; }
+      .version-card p, .iteration-final-note { color: #b7cbca; }
+      .version-card p strong { color: var(--archive-mint); }
+      .carousel-btn { color: #06272a; border-color: var(--archive-line); background: var(--archive-mint); }
+      .carousel-dot { background: #28525a; }
+      .carousel-dot[aria-current="true"] { background: var(--archive-mint); }
+
+      /* Three days, works and comparison. */
+      .class-tile { background: linear-gradient(180deg, #0d4650 58%, #071c25 100%); }
+      .class-avatar { filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)) saturate(.75); }
+      .class-grade { color: var(--archive-mint); }
+      .work-section { background: linear-gradient(180deg, #041017, #071c25); }
+      .work-panel { color: #eaf7f3; border: 1px solid var(--archive-line); border-radius: 2px; background: rgba(7, 28, 37, .94); box-shadow: var(--shadow); }
+      .work-panel h3 { color: #fff; font-family: var(--archive-serif); }
+      .work-panel .sub, .work-panel .sm { color: #b8cdcc; }
+      .work-panel .c { color: #e7f5f1 !important; border: 1px solid rgba(139, 215, 194, .34) !important; background: #071c25 !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .025); }
+      .work-panel .c > p, .work-panel .c > p.sm { color: #c6d9d7 !important; }
+      .flow-node, .work-panel .st, .work-panel .q, .work-panel .end, .work-panel .scr, .work-panel .ph { border-color: var(--archive-line) !important; background: #0a3843 !important; color: #e7f5f1 !important; }
+      .flow-node.decision, .work-panel .q { background: #d5bd80 !important; color: #24190b !important; }
+      .table-wrap { border: 1px solid var(--archive-line); border-radius: 2px; box-shadow: var(--shadow); }
+      .comparison-table { color: #dcebe8; background: #071c25; }
+      .comparison-table thead, .comparison-table th { color: #fff; background: #0a3843; }
+      .comparison-table td { color: #c4d7d5; border-color: var(--archive-line); background: #071c25; }
+      .comparison-table tr:nth-child(even) td { background: #092832; }
+      .comparison-table td:first-child { color: #eef8f5 !important; background: #0a3039 !important; }
+      .compare-table th:nth-child(3) { color: #05272a; border-color: #6fbca9; background: var(--archive-mint); }
+      .compare-table td:nth-child(3) { color: #eaf7f3 !important; border-color: #6fbca9; background: #0d4d55 !important; }
+      main > .section.compare-section { isolation: isolate; background: url("../遊戲範例-密室逃脫/遊戲/library-game_v8/assets/bg_room2.png") center/cover no-repeat; }
+      .compare-section::before { display: none; }
+
+      /* Outcomes, teacher and FAQ. */
+      .change-tile { border-top: 4px solid var(--archive-mint); }
+      .four-grid > .change-tile { background: linear-gradient(145deg, rgba(14, 89, 96, .58), rgba(7, 28, 37, .92)) !important; }
+      .teacher-section { background: #071c25; }
+      .portrait-blob { background: linear-gradient(140deg, #0e5960, #0a3843 65%, #d0b66f); }
+      .teacher-portrait img { filter: drop-shadow(0 12px 18px rgba(0,0,0,.3)) saturate(.82); }
+      .teacher-list li { color: #dcebe8; border-color: var(--archive-line); }
+      .teacher-bullet, .teacher-bullet.blue, .teacher-bullet.coral, .teacher-bullet.amber, .teacher-bullet.teal { color: #06272a; border-radius: 50%; background: var(--archive-mint); }
+      .faq-entry { overflow: hidden; background: #071c25; }
+      .faq-entry summary { color: #eef8f5; }
+      .faq-entry p { color: #b5c9c8; }
+      .faq-plus::before, .faq-plus::after { background: var(--archive-mint); }
+      .bubble-deco, .closing-stars, .cloud, .rocket { display: none; }
+      .closing { position: relative; min-height: 390px; display: grid; place-items: center; background: linear-gradient(90deg, rgba(3,17,24,.92), rgba(7,45,51,.76)), url("../遊戲範例-密室逃脫/遊戲/library-game_v8/assets/bg_win.png") center/cover no-repeat; border-top: 1px solid var(--archive-line); }
+      .closing h2 { color: #fff; font: 900 clamp(31px, 3.2vw, 48px)/1.35 var(--archive-serif); text-shadow: 0 4px 20px #000; }
+
+      /* Elements reveal once, then stay visible when the visitor scrolls back. */
+      .reveal-once { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .85s cubic-bezier(.2,.75,.25,1); }
+      .reveal-once.reveal-second { transition-delay: .5s; }
+      .reveal-once.is-visible { opacity: 1; transform: none; }
+
+      @media (max-width: 1023px) {
+        .container { width: min(100% - 44px, var(--width)); }
+        .hero-grid { padding-top: 42px; }
+        .hero-copy { width: 88%; padding: 50px 48px 66px; }
+        .hero-visual { position: relative; z-index: 5; right: auto; bottom: auto; width: 68%; margin: -28px 0 0 auto; }
+        .hero .hero-visual .chip-two, .hero .hero-visual .chip-three { margin-left: 0; }
+        .demo-story { grid-template-columns: 1fr; gap: 32px; }
+        .talk-transition { display: none; }
+      }
+      @media (max-width: 767px) {
+        :root { --section-space: 68px; }
+        .container { width: calc(100% - 32px); }
+        .site-header { height: 66px; }
+        .hero { min-height: calc(100svh - 66px); }
+        .hero-grid { min-height: auto; padding: 36px 0 82px; }
+        .hero-copy { width: 94%; padding: 34px 24px 70px; }
+        .hero-copy::before { inset: 7% -4% -6% 6%; }
+        .hero h1 { font-size: clamp(31px, 8.7vw, 41px); }
+        .hero h1 span:last-child { white-space: nowrap; }
+        .hero-sub { font-size: 16px; line-height: 1.78; }
+        .hero-actions .button { flex: 1; padding-inline: 15px; }
+        .hero-visual { width: 89%; margin-top: -34px; }
+        .float-chip { min-height: 58px; }
+        .section-heading { text-align: left; }
+        .section-heading h2 { font-size: 31px; }
+        .section-heading p { font-size: 16px; }
+        .reason-tile, .class-tile, .change-tile { text-align: left; }
+        .reason-tile .roundicon { margin-left: 0; }
+        .lesson-grid { gap: 46px; }
+        .lesson-card:not(:last-child)::after { display: none; }
+        .brick-face { gap: 12px; padding-inline: 13px; }
+        .brick-index { padding-right: 10px; }
+        .brick-face h3 { font-size: 18px; }
+        .brick-face p { font-size: 14px; }
+        .mobile-compare-card { background: #071c25; }
+        .mobile-compare-card h3 { background: #0a3843; }
+        .mobile-compare-row { border-color: var(--archive-line); }
+        .mobile-compare-label, .mobile-compare-row p { color: #b6cac8; }
+        .mobile-compare-row.foundation { background: #0d4d55; }
+        .mobile-compare-row.foundation .mobile-compare-label { color: var(--archive-mint); }
+        .mobile-compare-row.foundation p { color: #edf8f5; }
+        .teacher-profile { gap: 24px; }
+        .teacher-list li { font-size: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero .hero-visual .float-chip, .hero-actions .button, .hero-actions .button::after { animation: none !important; }
+        .reveal-once { opacity: 1; transform: none; transition: none; }
+      }
+    </style>
   </head>
   <body>
     <svg
@@ -4274,7 +4516,7 @@
                 alt="第一天課程人物插畫"
                 class="class-avatar"
                 height="1254"
-                src="images/Kid1.png"
+                src="images/Kid1-dark.png"
                 width="1254"
               /><span class="class-grade">DAY 1｜想清楚、說清楚</span>
               <h3>從密室故事到 V1 規格</h3>
@@ -4288,7 +4530,7 @@
                 alt="第二天課程人物插畫"
                 class="class-avatar"
                 height="1254"
-                src="images/Kid2.png"
+                src="images/Kid2-dark.png"
                 width="1254"
               /><span class="class-grade">DAY 2｜找問題、用證據修改</span>
               <h3>從 V1 測試到 V3 規格</h3>
@@ -4302,7 +4544,7 @@
                 alt="第三天課程人物插畫"
                 class="class-avatar"
                 height="1254"
-                src="images/Kid3.png"
+                src="images/Kid3-dark.png"
                 width="1254"
               /><span class="class-grade">DAY 3｜做取捨、說出歷程</span>
               <h3>選定最終版並完成成果發表</h3>
@@ -4784,9 +5026,7 @@
                 <span aria-hidden="true" class="faq-plus"></span>
               </summary>
               <p>
-                會，但重點不是長時間操作工具。孩子會把小組想法整理成需求規格與流程圖，由老師協助輸入預先建立好的
-                AI 環境；孩子負責判斷 AI
-                有沒有做對、問題在哪裡，以及下一版該如何修改與驗證。
+                不會，孩子會生成跟 AI 對話的內容，由老師代為操作。此堂課的重點是讓孩子在討論過程中激盪想法、並將想法組織結構化輸出的過程，最後判斷 AI 有沒有做對、問題在哪裡，以及下一版該如何修改與驗證。
               </p>
             </details>
             <details class="faq-entry">
@@ -4968,6 +5208,34 @@
             "Placeholder｜報名連結待提供";
         }),
       );
+
+      const revealTargets = [];
+      document.querySelectorAll("main > .section").forEach((section) => {
+        const contentRoot = section.querySelector(":scope > .container") || section;
+        const sectionTargets = Array.from(contentRoot.children)
+          .filter((el) => getComputedStyle(el).display !== "none")
+          .slice(0, 2);
+        sectionTargets.forEach((el, index) => {
+          el.classList.add("reveal-once");
+          if (index === 1) el.classList.add("reveal-second");
+          revealTargets.push(el);
+        });
+      });
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -7% 0px" },
+        );
+        revealTargets.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add("is-visible"));
+      }
     </script>
   </body>
 </html>
