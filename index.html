@@ -3894,6 +3894,20 @@
       .carousel-dot { background: #28525a; }
       .carousel-dot[aria-current="true"] { background: var(--archive-mint); }
 
+      /* Game QR preview dialog. */
+      .game-title-trigger { display: inline; padding: 0 .08em; color: var(--archive-mint); border: 0; border-bottom: 1px dashed currentColor; background: transparent; font: inherit; font-weight: 800; cursor: pointer; }
+      .game-title-trigger:hover { color: #fff; border-bottom-style: solid; }
+      .game-title-trigger:focus-visible { outline: 2px solid var(--archive-mint); outline-offset: 3px; border-radius: 2px; }
+      .game-preview-dialog { width: min(calc(100% - 32px), 390px); padding: 0; color: #eaf7f3; border: 1px solid rgba(157, 224, 205, .45); border-radius: 4px; background: #071c25; box-shadow: 0 28px 80px rgba(0, 0, 0, .62); }
+      .game-preview-dialog::backdrop { background: rgba(1, 10, 15, .78); backdrop-filter: blur(5px); }
+      .game-dialog-card { position: relative; display: grid; justify-items: center; padding: 34px 30px 30px; text-align: center; }
+      .game-dialog-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; color: #bcd2cf; border: 1px solid rgba(157, 224, 205, .28); border-radius: 50%; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; }
+      .game-dialog-close:hover, .game-dialog-close:focus-visible { color: #05272a; background: var(--archive-mint); outline: none; }
+      .game-dialog-kicker { margin: 0 0 8px; color: var(--archive-mint); font-size: 12px; font-weight: 900; letter-spacing: .16em; }
+      .game-dialog-card h2 { margin: 0 0 18px; color: #fff; font: 900 24px/1.45 var(--archive-serif); }
+      .game-qr { width: min(100%, 230px); height: auto; display: block; margin-bottom: 20px; padding: 10px; background: #fff; }
+      .game-dialog-card .button { min-width: 190px; }
+
       /* Three days, works and comparison. */
       .class-tile { background: linear-gradient(180deg, #0d4650 58%, #071c25 100%); }
       .class-avatar { filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)) saturate(.75); }
@@ -4712,7 +4726,9 @@
             <div class="overline">STUDENT WORKS</div>
             <h2>成果展示</h2>
             <p>
-              不只看最後的遊戲，也看一個想法如何從規格、測試一路長成不同版本。
+              不只看最後的
+              <button class="game-title-trigger" id="game-preview-open" type="button">神秘圖書館的時間裂縫</button>
+              遊戲，也看一個想法如何從規格、測試一路長成不同版本。
             </p>
           </div>
           <div class="works-shell">
@@ -5261,6 +5277,15 @@
         </svg>
       </section>
     </main>
+    <dialog aria-labelledby="game-dialog-title" class="game-preview-dialog" id="game-preview-dialog">
+      <div class="game-dialog-card">
+        <button aria-label="關閉遊戲連結視窗" class="game-dialog-close" id="game-preview-close" type="button">×</button>
+        <p class="game-dialog-kicker">PLAY THE GAME</p>
+        <h2 id="game-dialog-title">神秘圖書館的時間裂縫</h2>
+        <img alt="神秘圖書館的時間裂縫遊戲 QR Code" class="game-qr" height="500" src="images/qr-code.png" width="500" />
+        <a class="button button-primary" href="https://sophia6331.github.io/AI_Class/library-game/index.html" rel="noopener noreferrer" target="_blank">確定前往遊戲</a>
+      </div>
+    </dialog>
     <script>
       const nav = document.getElementById("main-nav");
       const navToggle = document.getElementById("menu-toggle");
@@ -5274,6 +5299,18 @@
           navToggle.setAttribute("aria-expanded", "false");
         }),
       );
+      const gamePreviewDialog = document.getElementById("game-preview-dialog");
+      const gamePreviewOpen = document.getElementById("game-preview-open");
+      const gamePreviewClose = document.getElementById("game-preview-close");
+      gamePreviewOpen?.addEventListener("click", () =>
+        gamePreviewDialog?.showModal(),
+      );
+      gamePreviewClose?.addEventListener("click", () =>
+        gamePreviewDialog?.close(),
+      );
+      gamePreviewDialog?.addEventListener("click", (event) => {
+        if (event.target === gamePreviewDialog) gamePreviewDialog.close();
+      });
       const versionCarousel = document.getElementById("version-carousel");
       const versionCards = versionCarousel
         ? Array.from(versionCarousel.querySelectorAll(".version-card"))
