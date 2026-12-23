@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>神秘圖書館的時間裂縫</title>
+<meta name="theme-color" content="#07101c">
+<meta name="description" content="在三分鐘內解開四間魔法圖書館房間的知識謎題，關閉時間裂縫。">
+<link rel="preload" as="image" href="assets/bg_start.png">
+<link rel="preload" as="image" href="assets/bg_room1.png">
+<link rel="preload" as="image" href="assets/bg_room2.png">
+<link rel="preload" as="image" href="assets/bg_room3.png">
+<link rel="preload" as="image" href="assets/bg_room4.png">
+<link rel="preload" as="image" href="assets/ui_title_frame.png">
+<link rel="preload" as="image" href="assets/ui_btn_easy.png">
+<link rel="preload" as="image" href="assets/ui_btn_hard.png">
+<link rel="preload" as="image" href="assets/bg_cutscene.png">
+<link rel="preload" as="image" href="assets/bg_rewind.png">
+<link rel="preload" as="image" href="assets/bg_win.png">
+<link rel="stylesheet" href="style.css?v=8.1">
+</head>
+<body>
+<div id="app">
+
+  <!-- ① 首頁 -->
+  <section id="screen-start" class="screen active">
+    <div class="start-card">
+      <div class="rift" role="img" aria-label="時間漏斗"></div>
+      <h1 id="start-title"></h1>
+      <div id="start-story" class="story"></div>
+      <div id="paths" class="paths"></div>
+    </div>
+  </section>
+
+  <!-- ② 過場（打字效果） -->
+  <section id="screen-cutscene" class="screen">
+    <div class="cut-inner">
+      <div id="cut-room" class="cut-room"></div>
+      <div id="cut-text" class="cut-text"></div>
+    </div>
+    <button id="skip-btn" type="button">Skip &gt; </button>
+  </section>
+
+  <!-- ③ 房間 -->
+  <section id="screen-room" class="screen">
+    <header class="hud">
+      <div class="hud-block"><span class="hud-label">生命</span><span id="hud-lives" class="hearts"></span></div>
+      <div class="hud-block grow">
+        <span class="hud-label">總時間 <b id="hud-total">3:00</b></span>
+        <div class="bar"><i id="hud-totalbar"></i></div>
+      </div>
+      <div class="hud-block"><span class="hud-label">本房間</span><b id="hud-room">0</b></div>
+      <button id="hud-hint" class="btn small" type="button"></button>
+    </header>
+    <div class="room-head">
+      <h2 id="room-name"></h2>
+      <p id="room-goal"></p>
+      <p id="hint-box" class="hint-box" hidden></p>
+    </div>
+    <div id="stage" class="stage"></div>
+  </section>
+
+  <!-- ④ 時間倒流 -->
+  <section id="screen-rewind" class="screen">
+    <div class="rewind-card">
+      <div class="clock"><i class="hand h1"></i><i class="hand h2"></i></div>
+      <h2>⏪ 時間倒流</h2>
+      <p id="rewind-reason"></p>
+      <p class="dim">房間的樣子改變了……一切重新開始。</p>
+      <button id="rewind-btn" class="btn" type="button">回到起點</button>
+    </div>
+  </section>
+
+  <!-- ⑤ 過關（疊在房間上） -->
+  <section id="overlay-clear" class="overlay" hidden>
+    <div class="clear-card">
+      <h2>✨ 通過！</h2>
+      <p id="clear-text"></p>
+      <button id="clear-btn" class="btn" type="button">進入下一間 ▶</button>
+    </div>
+  </section>
+
+  <!-- ⑥ 通關 -->
+  <section id="screen-win" class="screen">
+    <div class="win-card">
+      <div class="rift closed" aria-hidden="true"></div>
+      <h1 id="win-text"></h1>
+      <p id="win-sub" class="dim"></p>
+      <button id="win-btn" class="btn" type="button">再玩一次</button>
+    </div>
+  </section>
+
+  <footer class="game-credit">
+    <a
+      href="https://sophia6331.github.io/AI_Class/index.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="前往 AI 底層能力訓練營 Sophia 課程網站（另開新分頁）"
+    >AI 底層能力訓練營｜Sophia</a>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="game.js?v=8.1"></script>
+</body>
+</html>
