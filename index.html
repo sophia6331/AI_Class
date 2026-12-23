@@ -713,6 +713,76 @@
         line-height: 1.58;
         margin: 0;
       }
+      .lesson-expand {
+        position: absolute;
+        top: 11px;
+        right: 11px;
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        color: #162957;
+        border: 1px solid rgba(61, 101, 169, 0.18);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.72);
+        cursor: pointer;
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+      .lesson-expand:hover,
+      .lesson-expand:focus-visible {
+        color: #fff;
+        background: #268ef6;
+        outline: none;
+      }
+      .lesson-expand svg {
+        width: 16px;
+        height: 16px;
+        transition: transform 0.25s ease;
+      }
+      .lesson-expand[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .lesson-extra {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+      }
+      .lesson-extra.is-open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+      .lesson-extra-inner {
+        min-height: 0;
+        overflow: hidden;
+      }
+      .lesson-meta {
+        display: grid;
+        gap: 9px;
+        margin-top: 17px;
+        padding-top: 15px;
+        text-align: left;
+        border-top: 1px solid rgba(61, 101, 169, 0.18);
+      }
+      .lesson-meta-row {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 8px;
+        align-items: start;
+      }
+      .lesson-meta-label {
+        font-size: 11px;
+        line-height: 1.6;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        color: #52688d;
+      }
+      .lesson-card .lesson-meta-value {
+        color: #31466b;
+        font-size: 12px;
+        line-height: 1.6;
+      }
       .lesson-outcome {
         margin-top: 14px;
         padding-top: 13px;
@@ -3788,10 +3858,27 @@
       .brick-studs i { border-color: rgba(157,224,205,.35); background: linear-gradient(130deg, var(--bright), var(--front)); }
 
       /* Curriculum and version journey. */
-      .lesson-grid { gap: 14px; }
-      .curriculum-section .lesson-card { padding-top: 46px; background: linear-gradient(180deg, #0b4650, #071c25); }
+      .lesson-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+      .lesson-day-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+      .curriculum-section .lesson-card { display: flex; flex-direction: column; min-width: 0; padding: 46px 16px 24px; background: linear-gradient(180deg, #0b4650, #071c25); }
       .lesson-number, .lesson-number.blue, .lesson-number.purple, .lesson-number.orange, .lesson-number.teal, .lesson-number.coral, .lesson-number.amber { color: #05272a; background: var(--archive-mint); box-shadow: 0 8px 18px rgba(0,0,0,.32); }
       .lesson-card:not(:last-child)::after { color: var(--archive-mint); }
+      .lesson-card[data-lesson="6"]::after { display: none; }
+      .curriculum-section .lesson-expand { top: auto; right: auto; bottom: -16px; left: 50%; z-index: 4; color: var(--archive-mint); border-color: rgba(157, 224, 205, .42); background: #062a32; transform: translateX(-50%); }
+      .curriculum-section .lesson-expand:hover, .curriculum-section .lesson-expand:focus-visible { color: #05272a; background: var(--archive-mint); }
+      .day-extra { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; pointer-events: none; transition: grid-template-rows .3s ease, opacity .25s ease; }
+      .day-extra.is-open { grid-template-rows: 1fr; visibility: visible; opacity: 1; pointer-events: auto; }
+      .day-extra-inner { min-height: 0; overflow: hidden; }
+      .day-meta { margin-top: 20px; padding: 25px 18px 18px; text-align: left; border: 1px solid rgba(157, 224, 205, .28); background: linear-gradient(145deg, rgba(14, 89, 96, .58), rgba(7, 28, 37, .92)); }
+      .day-meta-title { margin: 0 0 13px; color: var(--archive-mint); font-size: 13px; font-weight: 900; letter-spacing: .12em; }
+      .day-schedule { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+      .day-session { padding: 9px 10px; color: #dceae8; font-size: 12px; line-height: 1.55; border: 1px solid rgba(157, 224, 205, .16); background: rgba(4, 25, 33, .5); }
+      .day-session strong { display: block; color: var(--archive-mint); font-size: 11px; }
+      .day-meta .lesson-meta { margin-top: 0; padding-top: 13px; }
+      .curriculum-section .lesson-meta { border-color: rgba(157, 224, 205, .24); }
+      .curriculum-section .lesson-meta-label { color: var(--archive-mint); }
+      .curriculum-section .lesson-card .lesson-meta-value { color: #dceae8; }
+      .curriculum-section .day-meta .lesson-meta-value { color: #dceae8; }
       .iter-steps { color: #bdd2d0; }
       .iter-step { color: #dceae8; border-color: var(--archive-line); border-radius: 2px; background: #0a3039; box-shadow: none; }
       .iter-step.final { color: #2a1c0b; border-color: #e0c06f; background: #d8b660; }
@@ -3859,6 +3946,7 @@
         .hero .hero-visual .chip-two, .hero .hero-visual .chip-three { margin-left: 0; }
         .demo-story { grid-template-columns: 1fr; gap: 32px; }
         .talk-transition { display: none; }
+        .lesson-grid { grid-template-columns: 1fr; row-gap: 46px; }
       }
       @media (max-width: 767px) {
         :root { --section-space: 68px; }
@@ -3880,6 +3968,8 @@
         .reason-tile, .class-tile, .change-tile { text-align: left; }
         .reason-tile .roundicon { margin-left: 0; }
         .lesson-grid { gap: 46px; }
+        .lesson-day-group { grid-template-columns: 1fr; gap: 46px; }
+        .day-extra { margin-top: -26px; }
         .lesson-card:not(:last-child)::after { display: none; }
         .brick-face { gap: 12px; padding-inline: 13px; }
         .brick-index { padding-right: 10px; }
@@ -4338,53 +4428,112 @@
             </p>
           </div>
           <div class="lesson-grid">
-            <article class="lesson-card">
+            <div class="lesson-day-group" data-day="1">
+            <article class="lesson-card" data-lesson="1">
               <span class="lesson-number blue">01</span>
+              <button aria-controls="day-extra-1" aria-expanded="false" aria-label="展開 DAY 1 課程資訊" class="lesson-expand" data-day="1" type="button">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+              </button>
               <h3>AI 不會讀心：留下初稿、拆解遊戲</h3>
               <p class="lesson-detail">
                 先寫下最初的密室指令，再從完成版與開發歷程反推：AI
                 還需要知道哪些目標、規則、限制與驗收方式。
               </p>
             </article>
-            <article class="lesson-card">
+            <article class="lesson-card" data-lesson="2">
               <span class="lesson-number purple">02</span>
+              <button aria-controls="day-extra-1" aria-expanded="false" aria-label="展開 DAY 1 課程資訊" class="lesson-expand" data-day="1" type="button">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+              </button>
               <h3>把故事變成流程：紙上密室與四房規格</h3>
               <p class="lesson-detail">
                 先用房間卡、線索卡與結果卡把密室演一次，再把走過的路翻譯成流程圖與
                 V1 生成規格。
               </p>
             </article>
-            <article class="lesson-card">
+            <div class="day-extra" id="day-extra-1"><div class="day-extra-inner"><div class="day-meta">
+              <p class="day-meta-title">DAY 1｜上課資訊</p>
+              <div class="day-schedule">
+                <div class="day-session"><strong>上午 9:30–11:00</strong>01 指令解密</div>
+                <div class="day-session"><strong>下午 2:30–4:00</strong>02 流程建構</div>
+              </div>
+              <div class="lesson-meta">
+                <div class="lesson-meta-row"><span class="lesson-meta-label">當日產出</span><p class="lesson-meta-value">規格書、流程圖、第一版遊戲生成指令</p></div>
+                <div class="lesson-meta-row"><span class="lesson-meta-label">訓練能力</span><p class="lesson-meta-value">精準表達、邏輯拆解</p></div>
+              </div>
+            </div></div></div>
+            </div>
+
+            <div class="lesson-day-group" data-day="2">
+            <article class="lesson-card" data-lesson="3">
               <span class="lesson-number orange">03</span>
+              <button aria-controls="day-extra-2" aria-expanded="false" aria-label="展開 DAY 2 課程資訊" class="lesson-expand" data-day="2" type="button">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+              </button>
               <h3>V1 黑箱測試：把「怪怪的」說清楚</h3>
               <p class="lesson-detail">
                 依測試卡操作第一版，用「操作、預期、實際、影響」記錄落差，挑出真正需要先修的問題。
               </p>
             </article>
-            <article class="lesson-card">
+            <article class="lesson-card" data-lesson="4">
               <span class="lesson-number teal">04</span>
+              <button aria-controls="day-extra-2" aria-expanded="false" aria-label="展開 DAY 2 課程資訊" class="lesson-expand" data-day="2" type="button">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+              </button>
               <h3>V2 回歸測試：用新玩家的證據改善</h3>
               <p class="lesson-detail">
                 重測舊問題是否修好，再跨組無聲試玩，觀察玩家在哪裡停頓、誤解或卡關，形成
                 V3 修改單。
               </p>
             </article>
-            <article class="lesson-card">
+            <div class="day-extra" id="day-extra-2"><div class="day-extra-inner"><div class="day-meta">
+              <p class="day-meta-title">DAY 2｜上課資訊</p>
+              <div class="day-schedule">
+                <div class="day-session"><strong>上午 9:30–11:00</strong>03 錯誤偵探</div>
+                <div class="day-session"><strong>下午 2:30–4:00</strong>04 畫面設計</div>
+              </div>
+              <div class="lesson-meta">
+                <div class="lesson-meta-row"><span class="lesson-meta-label">當日產出</span><p class="lesson-meta-value">第一版遊戲、Bug 修正表</p></div>
+                <div class="lesson-meta-row"><span class="lesson-meta-label">訓練能力</span><p class="lesson-meta-value">資訊理解、問題分析、精準表達</p></div>
+              </div>
+            </div></div></div>
+            </div>
+
+            <div class="lesson-day-group" data-day="3">
+            <article class="lesson-card" data-lesson="5">
               <span class="lesson-number coral">05</span>
+              <button aria-controls="day-extra-3" aria-expanded="false" aria-label="展開 DAY 3 課程資訊" class="lesson-expand" data-day="3" type="button">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+              </button>
               <h3>V3 最終整合：最新版不一定最好</h3>
               <p class="lesson-detail">
                 測試正常與例外流程，比較 V2、V3
                 的穩定度，依影響與證據決定保留、修正、捨棄或退回舊版。
               </p>
             </article>
-            <article class="lesson-card">
+            <article class="lesson-card" data-lesson="6">
               <span class="lesson-number amber">06</span>
+              <button aria-controls="day-extra-3" aria-expanded="false" aria-label="展開 DAY 3 課程資訊" class="lesson-expand" data-day="3" type="button">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+              </button>
               <h3>成果發表：證明我們會駕馭 AI</h3>
               <p class="lesson-detail">
                 取回第一天的原始指令補寫，比較前後差異；每組展示作品，也說明 V1
                 的落差、修改方法與驗證證據。
               </p>
             </article>
+            <div class="day-extra" id="day-extra-3"><div class="day-extra-inner"><div class="day-meta">
+              <p class="day-meta-title">DAY 3｜上課資訊</p>
+              <div class="day-schedule">
+                <div class="day-session"><strong>上午 9:30–11:00</strong>05 版本決策</div>
+                <div class="day-session"><strong>下午 2:30–4:00</strong>06 成果發表</div>
+              </div>
+              <div class="lesson-meta">
+                <div class="lesson-meta-row"><span class="lesson-meta-label">當日產出</span><p class="lesson-meta-value">完整遊戲</p></div>
+                <div class="lesson-meta-row"><span class="lesson-meta-label">訓練能力</span><p class="lesson-meta-value">驗證改善、問題分析</p></div>
+              </div>
+            </div></div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -5208,6 +5357,38 @@
             "Placeholder｜報名連結待提供";
         }),
       );
+
+      document.querySelectorAll(".lesson-expand").forEach((button) => {
+        button.addEventListener("click", () => {
+          const day = button.dataset.day;
+          const panel = document.getElementById(`day-extra-${day}`);
+          if (!panel) return;
+          const open = !panel.classList.contains("is-open");
+
+          document.querySelectorAll(".day-extra").forEach((item) =>
+            item.classList.remove("is-open"),
+          );
+          document.querySelectorAll(".lesson-expand").forEach((item) => {
+            item.setAttribute("aria-expanded", "false");
+            item.setAttribute(
+              "aria-label",
+              item.getAttribute("aria-label").replace(/^收合/, "展開"),
+            );
+          });
+
+          if (!open) return;
+          panel.classList.add("is-open");
+          document
+            .querySelectorAll(`.lesson-expand[data-day="${day}"]`)
+            .forEach((item) => {
+              item.setAttribute("aria-expanded", "true");
+              item.setAttribute(
+                "aria-label",
+                item.getAttribute("aria-label").replace(/^展開/, "收合"),
+              );
+            });
+        });
+      });
 
       const revealTargets = [];
       document.querySelectorAll("main > .section").forEach((section) => {
